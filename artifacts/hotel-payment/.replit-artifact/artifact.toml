@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Hotel Payment Verification System"
+version = "1.0.0"
+id = "artifacts/hotel-payment"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18126
+
+[services.development]
+run = "pnpm --filter @workspace/hotel-payment run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hotel-payment", "run", "build" ]
+publicDir = "artifacts/hotel-payment/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18126"
+BASE_PATH = "/"
